@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syed Ahmed Afzal | Senior Embedded Software Engineer</title>
+<meta name="claude:search" content="A personal portfolio website for a senior embedded software engineer, in a clean light theme with circuit-trace animations. Visitors read a summary, impact figures, skill cards, a career timeline, a personal ESP32 project, a publication, education and contact details. Similar to a developer resume site or online CV.">
+<meta name="description" content="Senior Embedded Software Engineer: Embedded C, Embedded Linux, CAN/CANopen, secure firmware updates and EU CRA / MVO compliance for elevator controllers.">
+<meta property="og:title" content="Syed Ahmed Afzal | Senior Embedded Software Engineer">
+<meta property="og:description" content="Embedded C, Embedded Linux, CAN/CANopen, firmware security and FreeRTOS.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f4b'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, senior engineer; confident numbers, no hype.
+   IDEA: a circuit board: copper traces carry signal pulses between parts of a career.
+   PICTURE: portrait mounted like a chip on a board, CAN-bus traces pulsing into it.
+   COLOUR and TYPE: white board, oxford blue ink, copper traces, magenta for results; Red Hat Display/Text.
+   LAYOUT: full-width bands, 1180px content, cards on a grid, timeline for experience. */
+:root{color-scheme:light;--bg:#fff;--soft:#f3f6fb;--ink:#0b1f4b;--txt:#2b3756;--mute:#5d6a86;--line:#dfe5f0;--cu:#c47a2c;--acc:#e0115f;--blue:#1f4fd8;--r:18px;--fd:"Red Hat Display",system-ui,sans-serif;--ft:"Red Hat Text",system-ui,sans-serif;--sh:0 1px 2px rgba(11,31,75,.06),0 10px 30px -12px rgba(11,31,75,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.6 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fd);color:var(--ink);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:19px;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,8vw,110px) 0}
+.lead{font-size:18px;color:var(--mute);max-width:640px;margin:14px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-4px);border-color:#c8d3e8;box-shadow:0 2px 4px rgba(11,31,75,.06),0 22px 44px -18px rgba(11,31,75,.3)}
+.chip{display:inline-block;padding:5px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:12px;font:600 15.5px var(--ft),sans-serif;text-decoration:none;border:1px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{background:#142f6b}
+.btn.sec{background:#fff;color:var(--ink)}.btn.sec:hover{background:var(--soft)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.s{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px var(--fd);color:var(--ink);text-decoration:none}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px}
+.links{display:flex;gap:4px;align-items:center}
+.links a{padding:9px 13px;border-radius:9px;text-decoration:none;font-weight:500;font-size:15px;color:var(--txt);transition:background .2s,color .2s}
+.links a:hover,.links a.on{background:var(--soft);color:var(--ink)}
+.links .btn{min-height:40px;padding:0 16px;margin-left:6px;color:#fff}.links .btn:hover{background:#142f6b;color:#fff}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;transition:transform .3s,opacity .3s}
+@media(max-width:860px){.burger{display:block}.links{position:fixed;top:70px;inset-inline:12px;flex-direction:column;align-items:stretch;padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s}.links.open{opacity:1;pointer-events:auto;transform:none}.links .btn{margin:6px 0 0;justify-content:center}.nav.m .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}.nav.m .burger span:nth-child(2){opacity:0}.nav.m .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}}
+</style>
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a class="logo" href="#top"><b>SA</b>Syed Ahmed Afzal</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="links" id="links">
+   <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a>
+   <a class="btn pri" href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+.hero{position:relative;padding:clamp(120px,14vw,160px) 0 clamp(60px,7vw,90px);background:radial-gradient(1100px 520px at 85% 10%,#e8eefc 0,transparent 60%),radial-gradient(700px 400px at 0% 100%,#fdf1e6 0,transparent 60%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#cfd8ea 1.1px,transparent 1.1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%);opacity:.7}
+.hg{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,70px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink);box-shadow:var(--sh)}
+.status i{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.hero h1{font-size:clamp(42px,6.4vw,74px);font-weight:800;letter-spacing:-.03em;margin:22px 0 12px}
+.role{font:700 clamp(20px,2.4vw,26px) var(--fd);color:var(--ink);min-height:1.3em}
+.role span{color:var(--acc)}.role em{display:inline-block;width:2px;height:1em;background:var(--acc);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{font-size:18.5px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font-size:15px;color:var(--mute)}
+.meta span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.meta svg{width:16px;height:16px;color:var(--cu)}
+.board{position:relative;aspect-ratio:1/1.02;max-width:470px;width:100%;justify-self:center}
+.board svg.tr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tr path{fill:none;stroke:#e3c3a0;stroke-width:2.2;stroke-linecap:round}
+.tr .p{stroke:var(--cu);stroke-width:3;stroke-dasharray:14 400;animation:flow 3.6s linear infinite}
+.tr .p:nth-of-type(2n){animation-delay:-1.2s;stroke:var(--acc)}.tr .p:nth-of-type(3n){animation-delay:-2.3s}
+@keyframes flow{from{stroke-dashoffset:414}to{stroke-dashoffset:0}}
+.tr circle{fill:#fff;stroke:var(--cu);stroke-width:2.2}
+.chipf{position:absolute;inset:14% 14% 14% 14%;border-radius:28px;padding:10px;background:linear-gradient(145deg,#0b1f4b,#1d3c86);box-shadow:0 30px 60px -20px rgba(11,31,75,.55);animation:float 7s ease-in-out infinite}
+.chipf::before,.chipf::after{content:"";position:absolute;top:18%;bottom:18%;width:10px;background:repeating-linear-gradient(180deg,#d9a46c 0 6px,transparent 6px 15px)}
+.chipf::before{left:-10px}.chipf::after{right:-10px}
+.chipf img{display:block;width:100%;height:100%;object-fit:cover;border-radius:20px}
+@keyframes float{50%{transform:translateY(-10px)}}
+.tag{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);font-size:13.5px;color:var(--mute);line-height:1.25;animation:float 6s ease-in-out infinite}
+.tag b{display:block;font:800 17px var(--fd);color:var(--ink)}
+.tag i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#fdecf3;color:var(--acc)}.tag i svg{width:19px;height:19px}
+.t1{left:-6%;bottom:10%;animation-delay:-2s}.t2{right:-6%;top:7%;animation-delay:-4s}.t2 i{background:#fbf0e4;color:var(--cu)}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.board{max-width:400px;order:-1}.t1{left:0}.t2{right:0}}
+@media(max-width:600px){.hero{padding-top:100px}.board{max-width:330px}.tag{padding:8px 11px;font-size:12.5px}.tag b{font-size:15px}.tag i{width:30px;height:30px}}
+</style>
+<section class="hero" id="top">
+ <div class="wrap hg">
+  <div>
+   <div class="status rv"><i></i>Open to senior embedded roles: Gulf, Europe, remote</div>
+   <h1 class="rv">Syed Ahmed Afzal</h1>
+   <div class="role rv" aria-live="polite">Senior Embedded Software Engineer · <span id="type">Embedded C</span><em></em></div>
+   <p class="lead rv">I build production firmware for safety-relevant elevator controllers shipped to the German and EU market: Embedded Linux and bare-metal ARM, CAN/CANopen networking, HMI and secure, signed firmware updates.</p>
+   <div class="cta rv">
+    <a class="btn pri" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="m22 6-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Get in touch</a>
+    <a class="btn sec" href="assets/Syed_Ahmed_Afzal_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a>
+   </div>
+   <div class="meta rv">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Gujrat, Punjab, Pakistan</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>3+ years in production firmware</span>
+   </div>
+  </div>
+  <div class="board rv">
+   <svg class="tr" viewBox="0 0 400 410" aria-hidden="true">
+    <g id="tr">
+     <path d="M0 80H40L60 100V150"/><path d="M0 330H30L56 304V260"/><path d="M400 120H362L344 138V170"/>
+     <path d="M400 300H370L344 274V240"/><path d="M150 0V30L170 50H180"/><path d="M250 410V384L230 362H210"/>
+     <path d="M300 0V24L280 44H250"/><path d="M100 410V380L130 356H150"/>
+    </g>
+    <g><path class="p" d="M0 80H40L60 100V150"/><path class="p" d="M400 300H370L344 274V240"/><path class="p" d="M150 0V30L170 50H180"/><path class="p" d="M250 410V384L230 362H210"/><path class="p" d="M0 330H30L56 304V260"/><path class="p" d="M400 120H362L344 138V170"/></g>
+    <circle cx="60" cy="150" r="5"/><circle cx="56" cy="260" r="5"/><circle cx="344" cy="170" r="5"/><circle cx="344" cy="240" r="5"/><circle cx="180" cy="50" r="5"/><circle cx="210" cy="362" r="5"/><circle cx="250" cy="44" r="5"/><circle cx="150" cy="356" r="5"/>
+   </svg>
+   <div class="chipf"><img src="assets/syed-ahmed-afzal.jpg" alt="Portrait of Syed Ahmed Afzal" width="640" height="640" fetchpriority="high"></div>
+   <div class="tag t1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><div><b>10,000+ units</b>updated in the field</div></div>
+   <div class="tag t2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></i><div><b>EU CRA + MVO</b>compliance delivered</div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.stats{background:var(--ink);color:#c9d4ee}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.st{padding:34px 26px;border-left:1px solid rgba(255,255,255,.1)}.st:first-child{border-left:0}
+.st b{display:block;font:800 clamp(32px,3.6vw,44px) var(--fd);color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.st b small{font-size:.55em;color:#f6a3c3;margin-left:2px}
+.st>span{font-size:15px}
+@media(max-width:860px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(3){border-left:0}.st:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}}
+@media(max-width:420px){.st{padding:24px 14px}}
+</style>
+<section class="stats" aria-label="Impact in numbers">
+ <div class="wrap sg">
+  <div class="st"><b><span data-n="10000">0</span><small>+</small></b><span>deployed units updated, hardware recall avoided</span></div>
+  <div class="st"><b><span data-n="2.2" data-d="1">0</span><small>s</small></b><span>signature check, down from 6 s</span></div>
+  <div class="st"><b><span data-n="2">0</span><small>KB</small></b><span>RAM budget for the 5-year audit log</span></div>
+  <div class="st"><b><span data-n="1300">0</span><small>+</small></b><span>file legacy codebase extended safely</span></div>
+ </div>
+</section>
+
+<style>
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,64px);align-items:start}
+.about p{margin:0 0 16px;font-size:17px}
+.hl{display:grid;gap:14px}
+.hl .card{display:flex;gap:16px;padding:20px 22px}
+.ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#e9effd;color:var(--blue)}.ic svg{width:22px;height:22px}
+.ic.c{background:#fbf0e4;color:var(--cu)}.ic.m{background:#fdecf3;color:var(--acc)}
+.hl h3{font-size:17.5px;margin-bottom:4px}.hl p{margin:0;font-size:15.5px;color:var(--mute)}
+@media(max-width:860px){.ag{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about">
+ <div class="wrap ag">
+  <div class="rv">
+   <h2 style="margin-bottom:22px">Firmware that ships, survives the field and passes the audit.</h2>
+      <p>Senior Embedded Software Engineer with 3+ years building production firmware for safety-relevant elevator controllers for the German/EU market. Hands-on in Embedded C on Embedded Linux and bare-metal ARM, CAN/CANopen networking, HMI development and secure firmware update design, with additional FreeRTOS experience on ESP32.</p>
+   <p>Experienced in root-cause analysis, large legacy codebases (1,300+ files), code reviews, and mentoring engineers within cross-functional German engineering teams.</p>
+  </div>
+  <div class="hl">
+   <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><div><h3>Recall avoided over CANopen</h3><p>A CANopen-based firmware update path that updated 10,000+ deployed units worldwide and avoided a hardware recall.</p></div></div>
+   <div class="card rv"><div class="ic m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h3>Signed and encrypted updates</h3><p>AES-256-CTR encryption and ECDSA P-256 signatures for EU Cyber Resilience Act (CRA) compliance.</p></div></div>
+   <div class="card rv"><div class="ic c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><div><h3>Tamper-evident audit log</h3><p>A 5-year tracing log for the EU Machinery Regulation (MVO), running within a 2 KB RAM budget.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.skills{background:var(--soft)}
+.kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.kg .card{padding:24px}
+.kg h3{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kg .ic{width:40px;height:40px;border-radius:11px}.kg .ic svg{width:20px;height:20px}
+.cl{display:flex;flex-wrap:wrap;gap:7px}
+@media(max-width:980px){.kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.kg{grid-template-columns:1fr}}
+</style>
+<section class="band skills" id="skills">
+ <div class="wrap">
+  <h2 class="rv">Technical skills</h2>
+  <p class="lead rv">From the bootloader to the HMI: the stack I work across every day.</p>
+  <div class="kg" id="kg"></div>
+ </div>
+</section>
+
+<style>
+.tl{position:relative;margin-top:48px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cu),#e3c3a0 60%,var(--line))}
+.job{position:relative;margin-bottom:26px;padding:28px}
+.job::before{content:"";position:absolute;left:-32px;top:34px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--cu);box-shadow:0 0 0 5px #fbf0e4}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+.jh h3{font-size:21px}
+.co{font-weight:600;color:var(--blue)}
+.dt{font-size:14px;font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--line);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.sub{margin:4px 0 0;color:var(--mute);font-size:15px}
+.job ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.job li{position:relative;padding-left:22px;font-size:15.8px}
+.job li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--cu);transform:rotate(45deg)}
+.job li b{color:var(--ink);font-weight:600}
+.job .cl{margin-top:16px}
+@media(max-width:600px){.tl{padding-left:24px}.tl::before{left:5px}.job{padding:20px}.job::before{left:-26px;width:14px;height:14px}}
+</style>
+<section class="band" id="experience">
+ <div class="wrap">
+  <h2 class="rv">Professional experience</h2>
+  <p class="lead rv">Embedded controllers for the German elevator industry, from bare-metal ARM7 to Embedded Linux on ColdFire.</p>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<style>
+.proj{background:var(--soft)}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;overflow:hidden;margin-top:44px}
+.pc:hover{transform:none}
+.pl{padding:clamp(24px,3.5vw,40px)}
+.pl h3{font-size:26px;margin:12px 0 4px}
+.pl ul{margin:18px 0 0;padding-left:20px;display:grid;gap:8px}
+.pr{background:linear-gradient(160deg,#0b1f4b,#18357a);color:#c9d4ee;padding:clamp(24px,3.5vw,40px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.pr small{font-size:14px;color:#9fb0d6}
+.flow{display:grid;gap:10px}
+.node{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;font-weight:600;opacity:0;transform:translateX(-14px);transition:.6s cubic-bezier(.2,.7,.2,1)}
+.node i{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;background:rgba(224,17,95,.18);color:#ff8ab6}.node i svg{width:18px;height:18px}
+.node span{font-weight:400;font-size:14px;color:#9fb0d6;margin-left:auto;text-align:right}
+.arr{height:16px;margin-left:32px;width:2px;background:repeating-linear-gradient(180deg,#d9a46c 0 4px,transparent 4px 8px);background-size:2px 8px;animation:dash 1s linear infinite}
+@keyframes dash{to{background-position:0 8px}}
+.in .node{opacity:1;transform:none}
+@media(max-width:860px){.pc{grid-template-columns:1fr}}
+</style>
+<section class="band proj" id="projects">
+ <div class="wrap">
+  <h2 class="rv">Personal project</h2>
+  <p class="lead rv">Built to go deep on ESP32, ESP-IDF and FreeRTOS outside of work.</p>
+  <article class="card pc rv">
+   <div class="pl">
+    <div class="cl"><span class="chip">ESP32</span><span class="chip">FreeRTOS</span><span class="chip">ESP-IDF</span></div>
+    <h3>Door Access Control System (DACS)</h3>
+    <p class="sub">Biometric access control with networked logging</p>
+    <ul>
+     <li>Firmware structured into FreeRTOS tasks for sensor handling, networking and logging.</li>
+     <li>R503 fingerprint sensor over UART for enrollment and authentication; door lock via GPIO; persistent configuration in NVS.</li>
+     <li>Wi-Fi, BLE, MQTT, HTTPS and NTP time sync, plus SD-card access logging and OTA firmware updates.</li>
+    </ul>
+   </div>
+   <div class="pr" id="flow">
+    <small>System architecture</small>
+    <div class="flow">
+     <div class="node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 11v4M8 8.5a5 5 0 0 1 8 0M6 13a7 7 0 0 0 1 4M17.5 16a7 7 0 0 0 .5-3M9.5 19a9 9 0 0 1-1-4 3.5 3.5 0 0 1 7 0"/></svg></i>Fingerprint sensor<span>R503 · UART</span></div><div class="arr"></div>
+     <div class="node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></i>ESP32<span>FreeRTOS tasks</span></div><div class="arr"></div>
+     <div class="node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></i>MQTT broker<span>Wi-Fi · TLS</span></div><div class="arr"></div>
+     <div class="node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>Desktop application<span>Monitoring</span></div><div class="arr"></div>
+     <div class="node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i>Database<span>Access records</span></div>
+    </div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<style>
+.eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.eg .card{padding:26px;display:flex;flex-direction:column;gap:10px}
+.eg h3{font-size:18.5px}
+.eg p{margin:0;color:var(--mute);font-size:15.5px}
+.eg a.lk{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--blue);text-decoration:none;padding-top:8px}
+.eg a.lk:hover{text-decoration:underline}
+.lang{display:grid;gap:12px;margin-top:4px}
+.lang div{display:flex;justify-content:space-between;font-size:15px;color:var(--ink);font-weight:500}
+.bar{height:7px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--cu),var(--acc));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:900px){.eg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="education">
+ <div class="wrap">
+  <h2 class="rv">Education, research and languages</h2>
+  <div class="eg">
+   <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div><h3>BS Electrical Engineering</h3><p>COMSATS University Islamabad, Abbottabad Campus</p><span class="dt" style="align-self:flex-start;margin-top:auto">2016 – 2021</span></div>
+   <div class="card rv"><div class="ic m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><h3>Automatic Face Verification System Using Raspberry Pi</h3><p>IEEE Conference Publication, 2021</p><a class="lk" href="https://ieeexplore.ieee.org/document/9628365" target="_blank" rel="noopener">Read on IEEE Xplore →</a></div>
+   <div class="card rv" id="langs"><div class="ic c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Languages</h3>
+    <div class="lang">
+     <div style="display:block"><div><span>English</span><span>Professional</span></div><div class="bar"><i data-w="85"></i></div></div>
+     <div style="display:block"><div><span>Urdu</span><span>Native</span></div><div class="bar"><i data-w="100"></i></div></div>
+     <div style="display:block"><div><span>Punjabi</span><span>Native</span></div><div class="bar"><i data-w="100"></i></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.contact{background:linear-gradient(160deg,#0b1f4b,#132d6a);color:#c9d4ee;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.1px,transparent 1.1px);background-size:26px 26px}
+.contact .wrap{position:relative}
+.contact h2{color:#fff}.contact .lead{color:#a9b8dc}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.cc{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:var(--r);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;transition:transform .3s,background .3s,border-color .3s}
+.cc:hover{transform:translateY(-4px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.cc i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.1);margin-bottom:8px}.cc i svg{width:20px;height:20px}
+.cc small{color:#9fb0d6;font-size:14px}
+.cc b{font-weight:600;font-size:15.5px;overflow-wrap:anywhere}
+.cbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cbtn button,.cbtn a{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:600 13.5px var(--ft);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.cbtn button:hover,.cbtn a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:980px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cg{grid-template-columns:1fr}}
+footer{background:#081738;color:#8596bd;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:24px}
+footer a{color:#c9d4ee;text-decoration:none}footer a:hover{color:#fff}
+</style>
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <h2 class="rv">Let’s build reliable firmware together.</h2>
+  <p class="lead rv">Open to senior embedded software roles in the Gulf, Europe or remote. The fastest way to reach me is by email or WhatsApp.</p>
+  <div class="cg">
+   <div class="cc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><small>Phone / WhatsApp</small><b>+92 300 8621170</b>
+    <div class="cbtn"><a href="tel:+923008621170">Call</a><a href="https://wa.me/923008621170" target="_blank" rel="noopener">WhatsApp</a><button data-copy="+923008621170">Copy</button></div></div>
+   <div class="cc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></i><small>Email</small><b>syedahmedafzal11@gmail.com</b>
+    <div class="cbtn"><a href="mailto:syedahmedafzal11@gmail.com">Email me</a><button data-copy="syedahmedafzal11@gmail.com">Copy</button></div></div>
+   <a class="cc rv" href="https://www.linkedin.com/in/syed-ahmed-afzal-0b70031bb" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></i><small>LinkedIn</small><b>syed-ahmed-afzal</b><small style="margin-top:auto;color:#ff8ab6">View profile →</small></a>
+   <div class="cc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><small>Location</small><b>Gujrat, Punjab, Pakistan</b><small style="margin-top:auto">Asia/Karachi · UTC+5</small></div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Syed Ahmed Afzal. Senior Embedded Software Engineer.</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+const IC={
+ code:'<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',
+ linux:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/>',
+ rtos:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+ chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>',
+ net:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5M12 12l5-6M12 12l5 6"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ up:'<path d="M12 21V9m0 0-5 5m5-5 5 5M4 3h16"/>',
+ hmi:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h4M7 12h7"/>',
+ bug:'<rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 10v6M3 13h5M16 13h5M4 7l4 2M20 7l-4 2M4 19l4-2M20 19l-4-2"/>',
+ tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4L15 12l-3-3z"/>',
+ team:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+const tone=['','m','c'];
+
+const skills=[
+ ['Languages','code',['Embedded C (C89/C99)','Python (tooling, automation)','Shell scripting']],
+ ['Embedded Linux','linux',['User-space applications','Multithreading','Boot sequence optimization','USB/SD storage','uClinux on no-MMU']],
+ ['RTOS and bare-metal','rtos',['FreeRTOS (ESP32)','Bare-metal firmware','Task scheduling','Timers','Real-time timing analysis']],
+ ['MCUs and platforms','chip',['NXP LPC2468 (ARM7)','ColdFire MCF5329 (TQM5329)','ESP32 (ESP-IDF)']],
+ ['Protocols','net',['CAN','CANopen (SDO, NMT, OD)','UART','SPI','I2C','TCP/IP','Ethernet','MQTT','HTTPS','Wi-Fi','BLE','NTP']],
+ ['Security and crypto','lock',['ECDSA P-256','AES-256-CTR','SHA-256','TF-PSA-Crypto (PSA API)','Mbed TLS','Key management']],
+ ['Data integrity and compliance','shield',['EU Cyber Resilience Act','EU Machinery Regulation (MVO)','Tamper-evident audit logs','CRC/checksum verification','Power-loss safe recovery']],
+ ['Firmware update','up',['Signed + encrypted packages','CANopen SDO field updates','Bootloader mode switching','Flash erase/program','Image checksum verification','OTA (ESP32)']],
+ ['HMI / GUI','hmi',['Nano-X (Microwindows)','MVC architecture','Diagnostic and service menus']],
+ ['Test and debug','bug',['CAN stress and boundary testing','Execution-time profiling','Root-cause analysis','Failure analysis']],
+ ['Tools','tool',['Git','PEAK PCAN-View','OpenSSL','Linux shell']],
+ ['Practices','team',['SDLC','Firmware architecture','Code reviews','Mentoring','Technical documentation','Backward-compatible design']]
+];
+document.getElementById('kg').innerHTML=skills.map(([t,i,c],n)=>`<div class="card rv" style="transition-delay:${(n%3)*80}ms"><h3><span class="ic ${tone[n%3]}">${svg(i)}</span>${t}</h3><div class="cl">${c.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');
+
+const jobs=[
+ {t:'Senior Embedded Software Engineer',c:'LMUTech',d:'Jan 2026 – Present',s:'Embedded controllers for the German elevator industry',tags:['Embedded Linux','ColdFire','TF-PSA-Crypto','CRA','MVO','Python'],b:[
+  '<b>Lead firmware architecture</b> and technical decisions for an Embedded Linux elevator controller deployed in the EU market.',
+  'Delivered <b>EU CRA and MVO software-integrity compliance</b> from a CRA gap analysis: update packages are AES-256-CTR encrypted and ECDSA P-256 signed; the controller verifies signature, version and SHA-256 before anything is unpacked.',
+  'Moved on-device crypto from Mbed TLS 3.6 to <b>TF-PSA-Crypto 1.1 LTS</b> on a no-MMU ColdFire (GCC 4.2), cut signature checks from <b>6 s to 2.2 s</b> for a ~33 s full update, and built a Windows signing tool (keys, encrypt + sign, verify) for the release team.',
+  'Engineered a <b>CRC-chained, tamper-evident audit log</b> meeting the MVO 5-year tracing requirement for 800+ parameters: ~0.5 s per change, 400+ changes in under 3 s on bulk import, a ~10 KB configuration processed within a ~2 KB RAM budget.',
+  'Built <b>power-loss recovery</b> and early-boot event buffering so no audit record is lost or corrupted, plus a Python desktop tool that generates a PDF audit report classifying logs as intact or tampered.',
+  'Extended the networking stack to <b>two simultaneous server connections</b> on one Ethernet port (dual IP/server/port, parallel threads) across a 1,300+ file legacy codebase with full backward compatibility.',
+  'Mentor junior engineers, conduct code reviews and drive system integration with German engineering teams.']},
+ {t:'Embedded Software Engineer',c:'LMUTech',d:'Sep 2023 – Dec 2025',s:'Elevator controller firmware, CANopen and HMI',tags:['CANopen','LPC2468','Nano-X','MVC','PEAK CAN'],b:[
+  'Designed a <b>field firmware update path</b> for the Contactless Brake Module over CANopen (controller as master, extended SDO transfers for boot-mode entry, flash erase, image transfer and dual-side checksum), enabling updates of <b>10,000+ deployed units</b> and avoiding a hardware recall.',
+  'Automated first-boot CBM configuration verification over CANopen SDO with Object Dictionary reads, parameter-by-parameter comparison and a 3-attempt fault-tolerant retry, with pass/fail on the HMI.',
+  'CAN boundary and stress testing on bare-metal LPC2468: found <b>15% message loss</b> at 1 ms intervals, traced it to blocking functions (up to 6 s) in a 2 ms scheduler task, proposed a scheduling redesign and delivered a technical report.',
+  'Built a <b>real-time CAN diagnostics window</b> (Nano-X, MVC): TX/RX rates, queue usage, error counters, bus status and NMT state of brake module, safety box, frequency inverter and CAN door.',
+  'Redesigned the Event Guide HMI, decoding <b>300+ raw hex event types</b> into readable descriptions across 6 categorized pages, speeding up fault diagnosis for technicians.',
+  'Removed a <b>2–3 s first-boot delay</b> by reordering the startup sequence, and fixed an HMI crash caused by long menu help strings.']},
+ {t:'Embedded Systems Intern',c:'Cowlar',d:'Jun 2022 – Sep 2022',s:'Embedded products and hardware integration',tags:['ESP32','Failure analysis'],b:[
+  'Diagnosed hardware and software faults in embedded products, performed failure analysis and wrote post-mortem reports.',
+  'Worked on ESP32-based embedded projects and hardware integration.']}
+];
+document.getElementById('tl').innerHTML=jobs.map(j=>`<article class="card job rv"><div class="jh"><div><h3>${j.t}</h3><p class="sub"><span class="co">${j.c}</span> · ${j.s}</p></div><span class="dt">${j.d}</span></div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="cl">${j.tags.map(x=>`<span class="chip">${x}</span>`).join('')}</div></article>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const count=el=>{const n=+el.dataset.n,d=+(el.dataset.d||0),fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});if(reduce){el.textContent=fmt(n);return}const t0=performance.now(),step=t=>{const p=Math.min((t-t0)/1600,1);el.textContent=fmt(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(count);t.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(t)}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.stats,#flow').forEach(el=>io.observe(el));
+document.querySelectorAll('#flow .node').forEach((n,i)=>n.style.transitionDelay=i*140+'ms');
+
+const words=['Embedded C','Embedded Linux','CAN / CANopen','Firmware Security','FreeRTOS'],tw=document.getElementById('type');
+if(!reduce){let w=0,c=words[0].length,del=true;const tick=()=>{const s=words[w];c+=del?-1:1;tw.textContent=s.slice(0,c);let d=del?45:85;if(!del&&c===s.length){del=true;d=1800}else if(del&&c===0){del=false;w=(w+1)%words.length;d=300}setTimeout(tick,d)};setTimeout(tick,2200)}
+
+const nav=document.getElementById('nav'),links=document.getElementById('links'),burger=document.getElementById('burger');
+const secs=[...document.querySelectorAll('section[id]')];
+const onScroll=()=>{nav.classList.toggle('s',scrollY>10);const y=scrollY+120;let cur='';secs.forEach(s=>{if(s.offsetTop<=y)cur=s.id});links.querySelectorAll('a[href^="#"]').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const toggle=open=>{links.classList.toggle('open',open);nav.classList.toggle('m',open);burger.setAttribute('aria-expanded',open)};
+burger.addEventListener('click',()=>toggle(!links.classList.contains('open')));
+links.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});
+
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1600)}));
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
