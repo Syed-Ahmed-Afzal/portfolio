@@ -81,7 +81,7 @@ a{color:inherit}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
 .hero h1{font-size:clamp(42px,6.4vw,74px);font-weight:800;letter-spacing:-.03em;margin:22px 0 12px}
 .role{font:700 clamp(20px,2.4vw,26px) var(--fd);color:var(--ink);min-height:1.3em}
-.role span{color:var(--acc)}.role em{display:inline-block;width:2px;height:1em;background:var(--acc);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.role .ty{display:block;height:1.3em;white-space:nowrap;color:var(--acc)}.role em{display:inline-block;width:2px;height:1em;background:var(--acc);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero p.lead{font-size:18.5px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -111,7 +111,7 @@ a{color:inherit}
   <div>
    <div class="status rv"><i></i>Open to senior embedded roles: Gulf, Europe, remote</div>
    <h1 class="rv">Syed Ahmed Afzal</h1>
-   <div class="role rv" aria-live="polite">Senior Embedded Software Engineer · <span id="type">Embedded C</span><em></em></div>
+   <div class="role rv">Senior Embedded Software Engineer<span class="ty" aria-hidden="true"><span id="type">Embedded C</span><em></em></span></div>
    <p class="lead rv">I build production firmware for safety-relevant elevator controllers shipped to the German and EU market: Embedded Linux and bare-metal ARM, CAN/CANopen networking, HMI and secure, signed firmware updates.</p>
    <div class="cta rv">
     <a class="btn pri" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="m22 6-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Get in touch</a>
